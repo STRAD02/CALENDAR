@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8edf1">
+  <title>Un detalle para ti · Diciembre</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">31 días · 31 pequeños detalles</div>
+      <h1>Un diciembre <em>para ti</em> ♡</h1>
+      <p class="intro">Un recuerdo, una canción o unas palabras…<br>abre una ventanita cada día.</p>
+      <div class="month-line"><span></span><strong>DICIEMBRE 2026</strong><span></span></div>
+    </header>
+
+    <section class="calendar-wrap" aria-label="Calendario de diciembre">
+      <div class="weekdays" aria-hidden="true">
+        <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+      </div>
+      <div id="calendar" class="calendar"></div>
+      <p class="hint"><span class="dot"></span> Cada día se abre cuando llega su fecha.</p>
+    </section>
+
+    <footer>Hecho con cariño, para que diciembre tenga algo especial. ♡</footer>
+  </main>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <button class="backdrop" data-close aria-label="Cerrar"></button>
+    <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="close" data-close aria-label="Cerrar">×</button>
+      <div id="modal-icon" class="modal-icon">♡</div>
+      <div id="modal-type" class="modal-type"></div>
+      <h2 id="modal-title"></h2>
+      <div id="modal-content" class="modal-content"></div>
+      <div id="modal-day" class="modal-day"></div>
+    </article>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
