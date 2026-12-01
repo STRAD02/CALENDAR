@@ -41,7 +41,7 @@ for (let day = 1; day <= 31; day++) {
   const item = calendarContent[day] || { tipo: "frase", titulo: "Para ti", texto: "Un pequeño detalle hecho con cariño. ♡" };
   const button = document.createElement("button");
   button.className = "day" + (day > unlockedThrough ? " locked" : "") +
-    (day === today.getDate() && today.getMonth() === 11 && today.getFullYear() === currentYear ? " today" : "");
+    (day === mexicoDay && mexicoMonth === 12 && mexicoYear === currentYear ? " today" : "");
   button.type = "button";
   button.disabled = day > unlockedThrough;
   button.setAttribute("aria-label", day > unlockedThrough ? `Día ${day}, todavía cerrado` : `Abrir día ${day}`);
