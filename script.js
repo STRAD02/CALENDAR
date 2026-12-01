@@ -2,11 +2,23 @@ const icons = { frase: "✧", foto: "📷", audio: "🎙", cancion: "♫", video
 const labels = { frase: "Unas palabras", foto: "Un recuerdo", audio: "Un mensaje de voz", cancion: "Una canción", video: "Un momento", carta: "Una carta" };
 const calendar = document.getElementById("calendar");
 const modal = document.getElementById("modal");
-const today = new Date();
+const mexicoDateParts = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Mexico_City",
+  year: "numeric",
+  month: "numeric",
+  day: "numeric"
+}).formatToParts(new Date());
+
+const mexicoYear = Number(mexicoDateParts.find(p => p.type === "year").value);
+const mexicoMonth = Number(mexicoDateParts.find(p => p.type === "month").value);
+const mexicoDay = Number(mexicoDateParts.find(p => p.type === "day").value);
+
 const currentYear = 2026;
-const unlockedThrough = today.getFullYear() === currentYear && today.getMonth() === 11
-  ? today.getDate()
-  : (today.getFullYear() > currentYear ? 31 : 0);
+
+const unlockedThrough =
+  mexicoYear === currentYear && mexicoMonth === 12
+    ? mexicoDay
+    : (mexicoYear > currentYear ? 31 : 0);
 const firstDay = (new Date(currentYear, 11, 1).getDay() + 6) % 7;
 
 // Cada apertura elige al azar una presentación visual, no cambia el contenido del detalle.
